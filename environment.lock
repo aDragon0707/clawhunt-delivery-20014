@@ -1,0 +1,13 @@
+os=windows-amd64
+go=1.27.5
+go_archive=go1.27.5.windows-amd64.zip
+go_archive_sha256=d32fac0b088b92c35df5c230fd5e8a71f3b68c5196c5c53dd349cbcb989e1847
+go_external_modules=0
+go_build_parallelism=2
+cgo_enabled=0
+python=3.12.10
+python_dependencies=requirements.lock
+chromium=153.0.8010.12
+playwright_chromium_revision=1243
+seed=20014
+legacy_sha256=16f8952576effd6869d0f9b0661fac28777e82f662d4291467971242bf03e763

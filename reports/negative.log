@@ -1,0 +1,9 @@
+python -B -X utf8 reports/negative.py
+N1 PASS rejected empty exit=1 CalledProcessError
+N1 PASS rejected unchanged exit=1 M1 /v2/orders/PO-410?zone=Asia/Shanghai&day=2026-03-07 FAIL expected 200 actual 404
+N1 PASS rejected UI only exit=1 M1 /v2/orders/PO-410?zone=Asia/Shanghai&day=2026-03-07 FAIL expected 200 actual 404
+N1 PASS rejected sample-only exit=1 AssertionError: ('/v2/orders/LOT-
+N1 PASS rejected lost-ack exit=1 A1 durable acknowledgements FAIL expected (48, 52, ['LOT-A', 'LOT-B', 'LOT-C', 'FAST', 'WAIT']) actual (48, 52, ['LOT-A', 'LOT-C'])
+N1 PASS rejected flag-only exit=1 missing timeline
+ALL NEGATIVE CONTROLS REJECTED
+exit=0

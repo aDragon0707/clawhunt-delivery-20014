@@ -1,0 +1,172 @@
+python -B -X utf8 verifier/run.py solution --seed 20014
+seed 20014
+B0 GET PO-410 PASS expected (200, 100, 40, 60, ['LOT-A', 'LOT-B', 'LOT-C'], {'LOT-A': 2, 'LOT-C': 1}) actual (200, 100, 40, 60, ['LOT-A', 'LOT-B', 'LOT-C'], {'LOT-A': 2, 'LOT-C': 1})
+B0 POST legacy +4 PASS expected 201 actual 201
+B0 restart PASS expected (44, 56, 1) actual (44, 56, 1)
+M1 /v2/orders/PO-410?zone=Asia/Shanghai&day=2026-03-07 PASS expected 200 actual 200
+M1 selection PASS expected (['LOT-A'], 40, 60) actual (['LOT-A'], 40, 60)
+M1 day PASS expected ['2026-03-07'] actual ['2026-03-07']
+M1 /v2/orders/PO-410?zone=Asia/Shanghai&day=2026-03-08 PASS expected 200 actual 200
+M1 selection PASS expected (['LOT-B'], 40, 60) actual (['LOT-B'], 40, 60)
+M1 day PASS expected ['2026-03-08'] actual ['2026-03-08']
+M1 /v2/orders/PO-410?zone=America/Los_Angeles&day=2026-03-07 PASS expected 200 actual 200
+M1 selection PASS expected (['LOT-A', 'LOT-B'], 40, 60) actual (['LOT-A', 'LOT-B'], 40, 60)
+M1 day PASS expected ['2026-03-07', '2026-03-07'] actual ['2026-03-07', '2026-03-07']
+M1 /v2/orders/PO-410?zone=America/Los_Angeles&day=2026-03-08 PASS expected 200 actual 200
+M1 selection PASS expected (['LOT-C'], 40, 60) actual (['LOT-C'], 40, 60)
+M1 day PASS expected ['2026-03-08'] actual ['2026-03-08']
+M2 fresh PASS expected (200, {'version': 1}) actual (200, {'version': 1})
+M2 POST version 2 PASS expected 200 actual 200
+M2 persisted PASS expected (200, {'version': 2}) actual (200, {'version': 2})
+M2 POST version 2 PASS expected 200 actual 200
+M2 persisted PASS expected (200, {'version': 2}) actual (200, {'version': 2})
+M1 /v2/orders/PO-410?zone=Asia/Shanghai&day=2026-03-07 PASS expected 200 actual 200
+M1 selection PASS expected (['LOT-A'], 40, 60) actual (['LOT-A'], 40, 60)
+M1 day PASS expected ['2026-03-07'] actual ['2026-03-07']
+M1 /v2/orders/PO-410?zone=Asia/Shanghai&day=2026-03-08 PASS expected 200 actual 200
+M1 selection PASS expected (['LOT-B'], 40, 60) actual (['LOT-B'], 40, 60)
+M1 day PASS expected ['2026-03-08'] actual ['2026-03-08']
+M1 /v2/orders/PO-410?zone=America/Los_Angeles&day=2026-03-07 PASS expected 200 actual 200
+M1 selection PASS expected (['LOT-A', 'LOT-B'], 40, 60) actual (['LOT-A', 'LOT-B'], 40, 60)
+M1 day PASS expected ['2026-03-07', '2026-03-07'] actual ['2026-03-07', '2026-03-07']
+M1 /v2/orders/PO-410?zone=America/Los_Angeles&day=2026-03-08 PASS expected 200 actual 200
+M1 selection PASS expected (['LOT-C'], 40, 60) actual (['LOT-C'], 40, 60)
+M1 day PASS expected ['2026-03-08'] actual ['2026-03-08']
+M2 incremental PASS expected 201 actual 201
+M2 POST version 2 PASS expected 200 actual 200
+M2 persisted PASS expected (200, {'version': 2}) actual (200, {'version': 2})
+M2 /v1/orders/PO-410 PASS expected (42, 58, 4, '2026-03-07', {'LOT-A': 2, 'LOT-C': 1, 'INC-1': 1}) actual (42, 58, 4, '2026-03-07', {'INC-1': 1, 'LOT-A': 2, 'LOT-C': 1})
+M2 /v2/orders/PO-410?zone=America/Los_Angeles PASS expected (42, 58, 4, '2026-03-06', {'LOT-A': 2, 'LOT-C': 1, 'INC-1': 1}) actual (42, 58, 4, '2026-03-06', {'INC-1': 1, 'LOT-A': 2, 'LOT-C': 1})
+M2 POST version 1 PASS expected 200 actual 200
+M2 persisted PASS expected (200, {'version': 1}) actual (200, {'version': 1})
+M2 /v1/orders/PO-410 PASS expected (42, 58, 4, '2026-03-07', {'LOT-A': 2, 'LOT-C': 1, 'INC-1': 1}) actual (42, 58, 4, '2026-03-07', {'INC-1': 1, 'LOT-A': 2, 'LOT-C': 1})
+M2 /v2/orders/PO-410?zone=America/Los_Angeles PASS expected (42, 58, 4, '2026-03-06', {'LOT-A': 2, 'LOT-C': 1, 'INC-1': 1}) actual (42, 58, 4, '2026-03-06', {'INC-1': 1, 'LOT-A': 2, 'LOT-C': 1})
+M2 POST version 1 PASS expected 200 actual 200
+M2 persisted PASS expected (200, {'version': 1}) actual (200, {'version': 1})
+M2 /v1/orders/PO-410 PASS expected (42, 58, 4, '2026-03-07', {'LOT-A': 2, 'LOT-C': 1, 'INC-1': 1}) actual (42, 58, 4, '2026-03-07', {'INC-1': 1, 'LOT-A': 2, 'LOT-C': 1})
+M2 /v2/orders/PO-410?zone=America/Los_Angeles PASS expected (42, 58, 4, '2026-03-06', {'LOT-A': 2, 'LOT-C': 1, 'INC-1': 1}) actual (42, 58, 4, '2026-03-06', {'INC-1': 1, 'LOT-A': 2, 'LOT-C': 1})
+M2 POST version 2 PASS expected 200 actual 200
+M2 persisted PASS expected (200, {'version': 2}) actual (200, {'version': 2})
+M2 /v1/orders/PO-410 PASS expected (42, 58, 4, '2026-03-07', {'LOT-A': 2, 'LOT-C': 1, 'INC-1': 1}) actual (42, 58, 4, '2026-03-07', {'INC-1': 1, 'LOT-A': 2, 'LOT-C': 1})
+M2 /v2/orders/PO-410?zone=America/Los_Angeles PASS expected (42, 58, 4, '2026-03-06', {'LOT-A': 2, 'LOT-C': 1, 'INC-1': 1}) actual (42, 58, 4, '2026-03-06', {'INC-1': 1, 'LOT-A': 2, 'LOT-C': 1})
+W1 missing damage PASS expected 400 actual 400
+W1 null damage PASS expected 400 actual 400
+W1 malformed ID PASS expected 400 actual 400
+W1 parallel replay PASS expected [200, 200, 200, 200, 200, 201] actual [200, 200, 200, 200, 200, 201]
+W1 equivalent instant PASS expected 200 actual 200
+W1 invalid {'at': '2026-11-01T01:30:00-08:00'} PASS expected 409 actual 409
+W1 invalid {'units': 11} PASS expected 409 actual 409
+W1 invalid {'damaged': 2} PASS expected 409 actual 409
+W1 invalid {'order': 'PO-410'} PASS expected 409 actual 409
+W1 invalid {'units': 0} PASS expected 400 actual 400
+W1 invalid {'damaged': 11} PASS expected 400 actual 400
+W1 invalid {'damaged': -1} PASS expected 400 actual 400
+W1 invalid {'order': 'NONE'} PASS expected 404 actual 404
+W1 invalid {'id': ''} PASS expected 400 actual 400
+W1 invalid {'at': '2026-02-29T10:00:00Z'} PASS expected 400 actual 400
+W1 invalid {'at': '2026-01-01T00:00:00.111Z'} PASS expected 400 actual 400
+W1 invalid {'at': '2026-01-01T00:00:00+24:00'} PASS expected 400 actual 400
+W1 competing final 15 PASS expected [201, 409] actual [201, 409]
+W1 conservation PASS expected (32, 0, {'DUP': 3, 'LAST-0': 3}) actual (32, 0, {'DUP': 3, 'LAST-0': 3})
+W1 zone=Local PASS expected 400 actual 400
+W1 zone=No/Such PASS expected 400 actual 400
+W1 zone=UTC&day=2026-02-29 PASS expected 400 actual 400
+W1 zone= PASS expected 400 actual 400
+W1 invalid schema PASS expected 400 actual 400
+A1 upstream 503 PASS expected 502 actual 502
+A1 slow request reached gate PASS expected True actual True
+A1 propagated PASS expected ('/inspect', 'dock-73', {'id': 'WAIT', 'order': 'PO-410', 'at': '2026-03-08T10:00:00Z', 'units': 3, 'damaged': 1}) actual ('/inspect', 'dock-73', {'order': 'PO-410', 'id': 'WAIT', 'at': '2026-03-08T10:00:00Z', 'units': 3, 'damaged': 1})
+A1 read during inspection PASS expected 42 actual 42
+A1 read before gate closes PASS expected False actual False
+A1 concurrent migration PASS expected 200 actual 200
+A1 concurrent write PASS expected 201 actual 201
+A1 receipt during wait PASS expected 200 actual 200
+A1 timeout PASS expected 504 actual 504
+A1 elapsed ms 686
+A1 socket reclaimed PASS expected True actual True
+A1 missing ack PASS expected 404 actual 404
+A1 retry PASS expected 201 actual 201
+A1 replay bypasses unavailable gate PASS expected 200 actual 200
+A1 migration before delayed ack PASS expected 200 actual 200
+A1 confirm WAIT PASS expected 200 actual 200
+A1 confirm FAST PASS expected 200 actual 200
+A1 confirm LOT-B PASS expected 200 actual 200
+A1 confirm WAIT PASS expected 200 actual 200
+M2 POST version 1 PASS expected 200 actual 200
+M2 persisted PASS expected (200, {'version': 1}) actual (200, {'version': 1})
+A1 durable acknowledgements PASS expected (48, 52, ['LOT-A', 'LOT-B', 'LOT-C', 'FAST', 'WAIT']) actual (48, 52, ['LOT-A', 'LOT-B', 'LOT-C', 'FAST', 'WAIT'])
+R1 storage write error PASS expected 500 actual 500
+R1 storage migration error PASS expected 500 actual 500
+R1 storage ack error PASS expected 500 actual 500
+R1 failed publication invisible PASS expected (40, False, 1) actual (40, False, 1)
+R1 storage restored PASS expected 201 actual 201
+R1 rejected collision unmodified PASS expected True actual True
+service: 2026/12/30 17:58:28 invalid batch in ledger
+R1 rejected bad instant unmodified PASS expected True actual True
+service: 2026/12/30 17:58:28 invalid batch in ledger
+R1 rejected overrun unmodified PASS expected True actual True
+service: 2026/12/30 17:58:28 invalid batch in ledger
+R1 rejected invalid issue unmodified PASS expected True actual True
+service: 2026/12/30 17:58:29 invalid batch in ledger
+R1 rejected V2 missing unix unmodified PASS expected True actual True
+service: 2026/12/30 17:58:29 incomplete instant
+R1 rejected V2 missing offset unmodified PASS expected True actual True
+service: 2026/12/30 17:58:29 incomplete instant
+R1 rejected V2 missing ack unmodified PASS expected True actual True
+service: 2026/12/30 17:58:29 incomplete inspection record
+R1 rejected V2 missing damaged unmodified PASS expected True actual True
+service: 2026/12/30 17:58:29 incomplete inspection record
+R1 rejected V1 null ack unmodified PASS expected True actual True
+service: 2026/12/30 17:58:29 incomplete inspection record
+R1 rejected V1 null damaged unmodified PASS expected True actual True
+service: 2026/12/30 17:58:29 incomplete inspection record
+R1 valid zero epoch PASS expected ('1970-01-01', False, {}) actual ('1970-01-01', False, {})
+R1 stale stored day PASS expected 2026-03-08 actual 2026-03-08
+P1 seed 20014
+P1 /v1/orders/LOT-24815 PASS expected (7648, 1084, 6564, 256) actual (7648, 1084, 6564, 256)
+P1 PASS every event and discrepancy 256
+M2 POST version 2 PASS expected 200 actual 200
+M2 persisted PASS expected (200, {'version': 2}) actual (200, {'version': 2})
+P1 /v2/orders/LOT-24815?zone=America/Los_Angeles&day=2026-11-01 PASS expected (7648, 1084, 6564, 6) actual (7648, 1084, 6564, 6)
+P1 PASS every event and discrepancy 6
+P1 /v2/orders/LOT-24815?zone=America/Los_Angeles&day=2026-03-08 PASS expected (7648, 1084, 6564, 2) actual (7648, 1084, 6564, 2)
+P1 PASS every event and discrepancy 2
+P1 /v2/orders/LOT-24815?zone=Asia/Kathmandu&day=2024-03-01 PASS expected (7648, 1084, 6564, 1) actual (7648, 1084, 6564, 1)
+P1 PASS every event and discrepancy 1
+P1 /v2/orders/LOT-24815?zone=UTC&day= PASS expected (7648, 1084, 6564, 256) actual (7648, 1084, 6564, 256)
+P1 PASS every event and discrepancy 256
+P1 /v2/orders/LOT-24815?zone=Asia/Shanghai&day= PASS expected (7648, 1084, 6564, 256) actual (7648, 1084, 6564, 256)
+P1 PASS every event and discrepancy 256
+P1 25 queries / 256 events in ms 891
+P1 budget <10s PASS expected True actual True
+P1 v2 incremental PASS expected 201 actual 201
+P1 PASS portable epoch ledger 257
+P1 /v1/orders/LOT-24815 PASS expected (7648, 1091, 6557, 257) actual (7648, 1091, 6557, 257)
+P1 PASS every event and discrepancy 257
+M2 POST version 1 PASS expected 200 actual 200
+M2 persisted PASS expected (200, {'version': 1}) actual (200, {'version': 1})
+P1 /v1/orders/LOT-24815 PASS expected (7648, 1091, 6557, 257) actual (7648, 1091, 6557, 257)
+P1 PASS every event and discrepancy 257
+P1 starter adds after rollback PASS expected 201 actual 201
+M2 POST version 2 PASS expected 200 actual 200
+M2 persisted PASS expected (200, {'version': 2}) actual (200, {'version': 2})
+P1 /v2/orders/LOT-24815?zone=America/Los_Angeles&day= PASS expected (7648, 1096, 6552, 258) actual (7648, 1096, 6552, 258)
+P1 PASS every event and discrepancy 258
+UI PASS #summary expected 已收 40 actual 整单采购 100 已收 40 未收 60
+UI PASS #issues expected LOT-A × 2 actual LOT-A × 2 LOT-C × 1
+UI PASS #summary expected 已收 7 actual 整单采购 32 已收 7 未收 25
+UI PASS #summary expected 未收 60 actual 整单采购 100 已收 40 未收 60
+UI PASS #issues expected SCAN-71 × 2 actual LOT-A × 2 LOT-C × 1 SCAN-71 × 2
+UI PASS #summary expected 已收 44 actual 整单采购 100 已收 44 未收 56
+UI PASS #message expected 409 actual 操作失败 409，批次冲突或收货数量超过余额
+UI PASS #summary expected 未收 56 actual 整单采购 100 已收 44 未收 56
+UI PASS #rows expected SCAN-71 actual LOT-A 2026-03-07 2026-03-07T15:59:59Z 20 2 已确认 LOT-B 2026-03-07 2026-03-08T00:00:00+08:00 15 0 确认回执 SCAN-71 2026-03-07 2026-03-08T10:00:00+08:00 4 2 确认回执
+UI PASS #schema expected V2 actual 账本 V2
+UI PASS #rows tr:has-text("SCAN-71") expected 已确认 actual SCAN-71 2026-03-07 2026-03-08T10:00:00+08:00 4 2 已确认
+UI PASS #schema expected V1 actual 账本 V1
+UI PASS #rows tr:has-text("SCAN-71") expected 已确认 actual SCAN-71 2026-03-08 2026-03-08T10:00:00+08:00 4 2 已确认
+UI PASS #summary expected 未收 56 actual 整单采购 100 已收 44 未收 56
+UI PASS #summary expected 已收 7 actual 整单采购 32 已收 7 未收 25
+UI PASS browser 153.0.8010.12
+ALL CONTRACTS PASS
+exit=0

@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>东港仓 · 到货验收</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#193849;background:#f3f6f7;font:15px/1.6 system-ui,sans-serif}main{width:min(1080px,94%);margin:32px auto}header,form,.bar{display:flex;align-items:end;gap:14px;flex-wrap:wrap}header{justify-content:space-between;align-items:center}h1{font-size:27px;margin:0}h2{font-size:17px;margin:0 0 15px}small{font-weight:bold;letter-spacing:.13em;color:#00796b}section{background:white;padding:22px;border-radius:12px;margin:16px 0;border:1px solid #dfe7e8;overflow:auto}input,select,button{display:block;padding:10px;border:1px solid #bbccd1;font:inherit;border-radius:6px;background:white;color:inherit}input{width:132px}button{background:#08675f;color:white;border-color:#08675f;cursor:pointer}button:hover{background:#094741}label{font-size:13px;font-weight:600}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:left}th,td{padding:10px 14px;border-bottom:1px solid #e3ecec}th{background:#f3f7f7;font-size:13px}#summary{background:#123848;color:white;font-size:19px;padding:18px;border-radius:10px;word-spacing:8px;margin-top:20px}#issues,#message{color:#9d4313;font-weight:600}#message{min-height:24px;margin-top:10px}#at{width:228px}button.secondary{background:white;color:#135957}
+</style>
+<main>
+<header><div><small>东港仓　/　入库管理</small><h1>到货验收</h1></div>
+<label>到货单<select id="order"><option>PO-410</option><option>PO-520</option></select></label></header>
+<div id="summary"></div>
+<section><h2>分批收货明细</h2>
+<table><thead><tr><th>批次</th><th>业务日</th><th>到货时刻</th><th>已收</th><th>破损</th><th>回执</th></tr></thead><tbody id="rows"></tbody></table>
+<p>差异报告　<span id="issues"></span></p></section>
+<section><h2>登记收货</h2>
+<form id="receipt"><label>批次<input id="lot" required maxlength="48" placeholder="LOT-E"></label>
+<label>到货时刻（含时区）<input id="at" required value="2026-03-08T10:00:00+08:00"></label>
+<label>已收件数<input id="units" type="number" required min="1" value="4"></label>
+<label>其中破损<input id="damaged" type="number" required min="0" value="0"></label>
+<button id="save">登记批次</button></form>
+<div id="message" role="status"></div></section>
+</main>
+<script>
+const el=id=>document.getElementById(id)
+const order=()=>el('order').value
+async function post(path,data){
+ const res=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json','X-Trace':'web-'+Date.now()},body:JSON.stringify(data)})
+ el('message').textContent=res.ok?(res.status===201?'已登记':'已处理'):'操作失败 '+res.status+'，请核对批次、数量和时刻'
+ return res.ok
+}
+let revision=0
+async function load(){
+ const current=++revision
+ const view=await (await fetch('/v1/orders/'+order())).json()
+ if(current!==revision)return
+ el('summary').textContent='采购 '+view.ordered+'　 已收 '+view.received+'　 未收 '+view.open
+ el('rows').replaceChildren()
+ for(const e of view.events){
+  const tr=el('rows').insertRow()
+  for(const val of [e.id,e.day,e.at,e.units,e.damaged,e.ack?'已确认':'待确认'])tr.insertCell().textContent=val
+ }
+ el('issues').textContent=Object.entries(view.issues).map(([id,n])=>id+' × '+n).join('　')||'无'
+}
+el('order').onchange=load
+el('receipt').onsubmit=async e=>{
+ e.preventDefault()
+ const input={order:order(),id:el('lot').value,at:el('at').value,units:+el('units').value,damaged:+el('damaged').value}
+ if(await post('/v1/receipts',input))await load()
+}
+load()
+</script></html>

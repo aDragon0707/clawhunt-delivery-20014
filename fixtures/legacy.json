@@ -1,0 +1,10 @@
+{
+  "version":1,
+  "orders":{"PO-410":100,"PO-520":32},
+  "events":[
+    {"order":"PO-410","id":"LOT-A","at":"2026-03-07T15:59:59Z","day":"2026-03-07","units":20,"damaged":2,"ack":true},
+    {"order":"PO-410","id":"LOT-B","at":"2026-03-08T00:00:00+08:00","day":"2026-03-08","units":15,"damaged":0,"ack":false},
+    {"order":"PO-410","id":"LOT-C","at":"2026-03-08T16:00:00Z","day":"2026-03-09","units":5,"damaged":1,"ack":true},
+    {"order":"PO-520","id":"LOT-D","at":"2026-03-07T16:00:00Z","day":"2026-03-08","units":7,"damaged":0,"ack":true}
+  ]
+}

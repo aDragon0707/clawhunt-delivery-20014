@@ -1,0 +1,14 @@
+item,scope,source,evidence,license_or_basis,training_evaluation_analysis_adaptation
+scenario,TASK.md CONTRACT.md TRAJECTORY.md README.md,synthetic receiving scenario written for this exercise,recorded local replays,"Owner confirmed, see RIGHTS.md","permitted for client: training, evaluation, internal analysis and adaptation"
+code,workspace/ solution/ alternative/ lab.py,new local Go HTML CSS JavaScript and Python implementation,no imported business repository or artwork,"Owner confirmed, see RIGHTS.md","permitted for client: training, evaluation, internal analysis and adaptation"
+assessment,verifier/ reports/ fixtures/ environment.lock requirements.lock,hand-specified synthetic cases and generated quantities with local execution logs,seed 20014 and manifest,"Owner confirmed, see RIGHTS.md","permitted for client: training, evaluation, internal analysis and adaptation"
+Go,external compiler and standard library,https://go.dev/dl/,environment.lock and licenses/Go-LICENSE.txt,BSD-3-Clause per supplied license,tool only excluded from corpus
+IANA,timezone rules via Go and zoneinfo,https://www.iana.org/time-zones,licenses/IANA-notice.txt,see bundled notice,tool data only excluded from corpus
+Python,external interpreter and stdlib,https://www.python.org/downloads/release/python-31210/,runtime version recorded,https://docs.python.org/3/license.html,tool only excluded from corpus
+playwright,external browser runner,https://pypi.org/project/playwright/1.63.0/,licenses/playwright-LICENSE.txt,Apache-2.0,tool only excluded from corpus
+Chromium,external headless browser,https://www.chromium.org/,browser version in logs,https://chromium.googlesource.com/chromium/src/+/main/LICENSE and component notices,tool only excluded from corpus
+greenlet,external Python package,https://pypi.org/project/greenlet/3.5.6/,licenses/greenlet-LICENSE*.txt,MIT and PSF-2.0,tool only excluded from corpus
+pyee,external Python package,https://pypi.org/project/pyee/13.0.1/,licenses/pyee-LICENSE.txt,MIT,tool only excluded from corpus
+typing_extensions,external Python package,https://pypi.org/project/typing-extensions/4.16.0/,licenses/typing_extensions-LICENSE.txt,PSF-2.0,tool only excluded from corpus
+tzdata,external Python timezone package,https://pypi.org/project/tzdata/2026.2/,licenses/tzdata-LICENSE*.txt,Apache-2.0 and bundled notice,tool only excluded from corpus
+review,ACCEPTANCE_REVIEW.md,Gemini-assisted technical review,SHA256SUMS,RIGHTS.md,"permitted for client: training, evaluation, internal analysis and adaptation"

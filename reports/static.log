@@ -1,0 +1,15 @@
+cd workspace
+go vet ./...
+exit=0
+gofmt -l .
+exit=0
+cd solution
+go vet ./...
+exit=0
+gofmt -l .
+exit=0
+cd alternative
+go vet ./...
+exit=0
+gofmt -l .
+exit=0

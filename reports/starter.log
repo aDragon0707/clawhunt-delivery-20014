@@ -1,0 +1,16 @@
+python -B -X utf8 verifier/run.py workspace --seed 20014 --starter-smoke
+seed 20014
+B0 GET PO-410 PASS expected (200, 100, 40, 60, ['LOT-A', 'LOT-B', 'LOT-C'], {'LOT-A': 2, 'LOT-C': 1}) actual (200, 100, 40, 60, ['LOT-A', 'LOT-B', 'LOT-C'], {'LOT-A': 2, 'LOT-C': 1})
+B0 POST legacy +4 PASS expected 201 actual 201
+B0 restart PASS expected (44, 56, 1) actual (44, 56, 1)
+UI PASS #summary expected 已收 40 actual 采购 100 已收 40 未收 60
+UI PASS #issues expected LOT-A × 2 actual LOT-A × 2 LOT-C × 1
+UI PASS #summary expected 已收 7 actual 采购 32 已收 7 未收 25
+UI PASS #summary expected 未收 60 actual 采购 100 已收 40 未收 60
+UI PASS #issues expected SCAN-71 × 2 actual LOT-A × 2 LOT-C × 1 SCAN-71 × 2
+UI PASS #summary expected 已收 44 actual 采购 100 已收 44 未收 56
+UI PASS #message expected 409 actual 操作失败 409，请核对批次、数量和时刻
+UI PASS #summary expected 未收 56 actual 采购 100 已收 44 未收 56
+UI PASS browser 153.0.8010.12
+STARTER SMOKE ONLY
+exit=0
